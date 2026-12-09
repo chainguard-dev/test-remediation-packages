@@ -24,7 +24,7 @@ jobs:
     name: Action lint
     runs-on: ubuntu-latest
     steps:
-      - uses: step-security/harden-runner@8d3c67de8e2fe68ef647c8db1e6a09f647780f40 # v2.19.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -48,7 +48,7 @@ jobs:
           echo "files=${yamls[*]}" >> "${GITHUB_OUTPUT}"
 
       - name: Action lint
-        uses: chainguard-actions/reviewdog-action-actionlint@7fdc349a3d37b6ea23d25c799de469d96bef3068 # v1.79.1
+        uses: chainguard-actions/reviewdog-action-actionlint@198af3463c066f6f4c532172c9e79a6b8359859d # v1.85.0
         env:
           SHELLCHECK_OPTS: "--exclude=SC2129"
         with:
